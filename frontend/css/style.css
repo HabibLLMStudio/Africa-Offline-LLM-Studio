@@ -1,0 +1,90 @@
+/*
+========================================================
+
+Local LLM Studio
+
+Master CSS File
+
+========================================================
+*/
+
+@import url("variables.css");
+
+@import url("layout.css");
+
+@import url("sidebar.css");
+
+@import url("chat.css");
+
+@import url("animations.css");
+
+@import url("responsive.css");
+
+/*======================================================
+THEMES
+======================================================*/
+
+body.light-theme{
+
+    background:#f5f7fb;
+
+    color:#222;
+
+}
+
+body.dark-theme{
+
+    background:#111827;
+
+    color:#ffffff;
+
+}
+
+/* Smooth transition */
+
+body{
+
+    transition:all .35s ease;
+
+}
+
+body.dark-theme .sidebar{
+
+    background:#1f2937;
+
+}
+
+body.dark-theme .main-content{
+
+    background:#111827;
+
+}
+
+body.dark-theme .dashboard-card{
+
+    background:#1e293b;
+
+    color:#ffffff;
+
+}
+
+body.dark-theme input{
+
+    background:#1f2937;
+
+    color:white;
+
+    border:1px solid #555;
+
+}
+
+body.dark-theme button{
+
+    color:white;
+
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

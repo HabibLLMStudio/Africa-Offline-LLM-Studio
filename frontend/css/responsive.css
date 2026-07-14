@@ -1,0 +1,78 @@
+/*
+========================================================
+Responsive Layout
+========================================================
+*/
+
+/* ==========================
+   TABLETS
+========================== */
+
+@media (max-width:1024px){
+
+    .sidebar{
+
+        width:240px;
+
+    }
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width:768px){
+
+    .sidebar{
+
+        display:none;
+
+    }
+
+    .top-bar{
+
+        padding:15px;
+
+    }
+
+    #chatArea{
+
+        padding:20px;
+
+    }
+
+    .user-message,
+    .ai-message{
+
+        max-width:95%;
+
+    }
+
+}
+
+/* ==========================
+   SMALL MOBILE
+========================== */
+
+@media (max-width:480px){
+
+    .top-bar h1{
+
+        font-size:20px;
+
+    }
+
+    .status{
+
+        display:none;
+
+    }
+
+    .input-area{
+
+        padding:10px;
+
+    }
+
+}

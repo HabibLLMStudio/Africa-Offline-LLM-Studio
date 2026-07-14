@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Offline AI Workspace powered by Local Large Language Models">
+    <meta name="keywords" content="AI, Offline AI, TinyLlama, Local LLM, Africa, Machine Learning">
+    <meta name="author" content="Habib Aliyu Yunus">
+    <title>Local LLM Studio</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>🤖 Local LLM Studio</h2>
+            <p>Offline AI Workspace</p>
+        </div>
+
+        <button id="newChat" class="primary-btn">＋ New Chat</button>
+
+        <div class="search-box">
+            <input type="text" id="searchConversation" placeholder="Search conversations...">
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li id="navDashboard" class="active">🏠 Dashboard</li>
+                <li id="navChat">💬 Chat</li>
+                <li id="navDocuments">📄 Documents</li>
+                <li id="navModels">🧠 AI Models</li>
+                <li id="navLearning">🎓 Learning</li>
+                <li id="navSettings">⚙ Settings</li>
+            </ul>
+        </nav>
+
+        <section class="history-section">
+            <h3>Recent Conversations</h3>
+            <div id="history"></div>
+        </section>
+
+        <div class="sidebar-footer">
+            <div class="profile">
+                <div class="avatar">H</div>
+                <div>
+                    <strong>Habib Aliyu Yunus</strong>
+                    <p>Software Engineer</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div>
+                <h1>Local LLM Studio</h1>
+                <p>Offline AI Workspace for Africa</p>
+            </div>
+            <div class="status-area">
+                <div id="backendStatus" class="status">
+                    <span id="backendIndicator">🟢</span>
+                    <span id="backendText">Checking Backend...</span>
+                </div>
+                <button id="themeButton">🌙</button>
+            </div>
+        </header>
+
+        <section id="dashboard" class="dashboard">
+            <div class="dashboard-header">
+                <h2>Welcome Back, Habib 👋</h2>
+                <p>Your Offline AI Workspace is ready.</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>🤖 Current Model</h3>
+                    <p id="currentModel">TinyLlama 1.1B</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>💬 Conversations</h3>
+                    <p id="conversationCount">0</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>📄 Documents</h3>
+                    <p id="documentCount">0</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>💾 Storage</h3>
+                    <p id="storageUsed">0 MB</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>⚡ Backend</h3>
+                    <p id="backendState">Running</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>🧠 Learning Mode</h3>
+                    <p>Ready</p>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <button id="dashboardNewChat" class="primary-btn">Start New Chat</button>
+            </div>
+        </section>
+
+        <section id="documents" class="dashboard" style="display:none;">
+            <div class="dashboard-header">
+                <h2>📄 Offline Knowledge Documents</h2>
+                <p>Upload and index study guides, exam syllabi, or handbooks to enhance your local AI's answers.</p>
+            </div>
+
+            <div class="dashboard-grid" style="grid-template-columns: 1fr; margin-bottom: 20px;">
+                <div class="dashboard-card" id="documentDropzone" style="border: 2px dashed var(--primary-color, #059669); text-align: center; padding: 40px; cursor: pointer; border-radius: 8px;">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">📥</div>
+                    <h3>Drag & Drop Files Here</h3>
+                    <p style="color: #a3a3a3; font-size: 0.9rem; margin: 8px 0;">Supports .txt, .md, .csv, .json, .pdf, .docx, and Images (.png, .jpg)</p>
+                    <button type="button" class="primary-btn" style="display: inline-block; width: auto; padding: 8px 20px; margin-top: 10px;" onclick="document.getElementById('docPortalInput').click()">Browse Files</button>
+                    <input type="file" id="docPortalInput" hidden multiple accept=".txt,.md,.csv,.json,.pdf,.docx,.png,.jpg,.jpeg">
+                </div>
+            </div>
+
+            <div class="dashboard-card repository-card">
+                <div class="repository-header">
+                    <h3>📚 Indexed Reference Repository</h3>
+                    <span id="indexedCountBadge" class="count-badge">0 Files</span>
+                </div>
+                
+                <div class="responsive-table-wrapper">
+                    <table class="documents-table">
+                        <thead>
+                            <tr>
+                                <th class="col-name">File Name</th>
+                                <th class="col-size">Size</th>
+                                <th class="col-type">Type</th>
+                                <th class="col-status">Status</th>
+                                <th class="col-action text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentTableBody">
+                            <tr>
+                                <td colspan="5" style="padding: 30px; text-align: center; color: #a3a3a3;">
+                                    No reference documents loaded yet. Use the zone above to index files offline.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="chatArea" style="display:none;">
+            <div id="chatBox">
+                <div class="welcome">
+                    <h1>Local LLM Studio <br> By Habib A Yunus</h1>
+                    <p>Ask anything about programming, mathematics, science, engineering, or education. Your AI runs completely offline.</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <button id="attachButton" class="attach-btn" title="Attach File">📎</button>
+                <input type="file" id="fileInput" hidden accept=".txt,.md,.csv,.json,.pdf,.docx,.png,.jpg,.jpeg">
+                <input id="question" type="text" autocomplete="off" placeholder="Ask anything...">
+                <button id="voiceButton" class="voice-btn" title="Voice">🎤</button>
+                <button id="sendButton">➤</button>
+            </div>
+        </section>
+
+        <section id="models" class="dashboard-section" style="display:none;">
+            <div class="section-header">
+                <h2>🧠 Local AI Models Workspace</h2>
+                <p>Manage, switch, and download Large Language Models to run completely offline on your hardware.</p>
+            </div>
+
+            <div class="models-grid">
+                <div class="dashboard-card pull-model-card">
+                    <h3>📥 Download / Pull New Model</h3>
+                    <p class="card-subtitle">
+                        Enter a model identifier from Ollama (e.g., <code class="accent-code">llama3</code>, <code class="accent-code">mistral</code>, or <code class="accent-code">phi3:mini</code>) to pull it.
+                    </p>
+                    <div class="pull-input-group">
+                        <input type="text" id="modelPullInput" placeholder="e.g., llama3, phi3, gemma:2b">
+                        <button id="btnPullModel" class="primary-btn">Pull Model</button>
+                    </div>
+
+                    <div id="modelDownloadProgressContainer" class="progress-container">
+                        <div class="progress-labels">
+                            <span id="downloadStatusText">Downloading...</span>
+                            <span id="downloadPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div id="modelProgressBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card hardware-card">
+                    <div class="hardware-info">
+                        <h3>⚡ Hardware Guideline</h3>
+                        <ul class="hardware-list">
+                            <li><strong>1B - 3B Models:</strong> Great for laptops without dedicated GPUs (Runs smoothly on RAM).</li>
+                            <li><strong>7B - 8B Models:</strong> Recommended minimum of 16GB RAM / 6GB VRAM.</li>
+                        </ul>
+                    </div>
+                    <div class="hardware-footer">
+                        ✓ System optimized for local execution
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card table-card">
+                <div class="table-header">
+                    <h3>📦 Installed Offline Models</h3>
+                    <span id="installedModelsBadge" class="count-badge">0 Installed</span>
+                </div>
+                
+                <div class="responsive-table-wrapper">
+                    <table class="models-table">
+                        <thead>
+                            <tr>
+                                <th>Model Name</th>
+                                <th>Tag/Version</th>
+                                <th>Size</th>
+                                <th>Status</th>
+                                <th class="text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modelsTableBody">
+                            <tr>
+                                <td class="model-name">TinyLlama</td>
+                                <td class="model-tag">latest (1.1B)</td>
+                                <td>637 MB</td>
+                                <td><span class="status-active">● Loaded (Active)</span></td>
+                                <td class="text-right">
+                                    <button class="primary-btn btn-disabled" disabled>Active</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="model-name">Phi-3 Mini</td>
+                                <td class="model-tag">3.8b-instruct</td>
+                                <td>2.2 GB</td>
+                                <td><span class="status-offline">Offline Storage</span></td>
+                                <td class="text-right">
+                                    <button class="primary-btn btn-activate">Activate</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="learning" class="dashboard-section" style="display:none;">
+            <div class="section-header">
+                <h2>🎓 Offline AI Learning Center</h2>
+                <p>Generate customizable practice evaluations and code assessments dynamically powered by your local engine models.</p>
+            </div>
+
+            <div class="models-grid">
+                <div class="dashboard-card pull-model-card" style="height: fit-content;">
+                    <h3>⚙️ Assessment Parameters</h3>
+                    <p class="card-subtitle">Set up your testing material criteria below to let the local AI assemble custom questions.</p>
+                    
+                    <div style="margin-bottom: 14px;">
+                        <label style="display:block; font-size:0.85rem; color:#a3a3a3; margin-bottom:6px;">Target Academic Stream</label>
+                        <select id="academic-stream-select" style="width:100%; padding:10px; background:#1e1e1e; border:1px solid #3a3a3a; color:white; border-radius:6px; font-family:inherit;">
+                            <option value="Nursery">Nursery Education</option>
+                            <option value="Primary">Primary Classes</option>
+                            <option value="Junior Secondary">Junior Secondary School (JSS)</option>
+                            <option value="Senior Secondary" selected>Senior Secondary School (SSS / WAEC / JAMB)</option>
+                            <option value="Higher Institution">Higher Institution (University / Polytechnic)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 14px;">
+                        <label style="display:block; font-size:0.85rem; color:#a3a3a3; margin-bottom:6px;">Topic / Subject Context</label>
+                        <input type="text" id="assessment-topic-input" placeholder="e.g., Chemistry, Linear Algebra, Fractions" style="width:100%; padding:10px; background:#1e1e1e; border:1px solid #3a3a3a; color:white; border-radius:6px; box-sizing:border-box;">
+                    </div>
+
+                    <div style="margin-bottom: 14px;">
+                        <label for="assessment-count-input" style="display:block; font-size:0.85rem; color:#a3a3a3; margin-bottom:6px;">
+                            Number of Questions to Generate
+                        </label>
+                        <input 
+                            type="number" 
+                            id="assessment-count-input" 
+                            min="1" 
+                            max="15" 
+                            value="4" 
+                            style="width: 100%; padding: 10px; background:#1e1e1e; border:1px solid #3a3a3a; border-radius:6px; color:#fff; font-family:inherit; box-sizing:border-box;"
+                        />
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display:block; font-size:0.85rem; color:#a3a3a3; margin-bottom:6px;">Question Strategy Matrix</label>
+                        <select id="assessment-strategy-select" style="width:100%; padding:10px; background:#1e1e1e; border:1px solid #3a3a3a; color:white; border-radius:6px; font-family:inherit;">
+                            <option value="Standard Evaluation">Standard Multiple Choice (MCQ)</option>
+                            <option value="Theoretical Challenge">Theoretical / Math & Code Challenges</option>
+                        </select>
+                    </div>
+
+                    <button id="generate-exam-btn" class="primary-btn" style="width: 100%;">⚡ Generate Practice Exam</button>
+                </div>
+
+                <div class="dashboard-card hardware-card" style="height: calc(100vh - 210px); display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+                    <div class="quiz-scrollable-container" style="flex: 1; overflow-y: auto; padding: 24px;">
+                        <div id="quiz-generation-output" style="width: 100%;">
+                            <div id="quizWorkspaceEmptyState" style="text-align: center; color: #a3a3a3; margin-top: 60px;">
+                                <div style="font-size: 3.5rem; margin-bottom: 14px;">📝</div>
+                                <h3>No Practice Session Active</h3>
+                                <p style="font-size:0.9rem; max-width:400px; margin:6px auto 0 auto;">Configure parameters on the left pane and hit generate. Your local model will formulate comprehensive question structures containing detailed equations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" style="display:none;">
+            <h2>⚙ Settings</h2>
+            <p>Application Settings.</p>
+        </section>
+
+        <footer class="app-footer"></footer>
+    </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/utils/history.js"></script>
+<script src="js/services/api.js"></script>
+<script src="js/utils/ui.js"></script>
+
+<script src="js/controllers/chatController.js"></script>
+<script src="js/controllers/navigationController.js"></script>
+<script src="js/controllers/dashboardController.js"></script>
+<script src="js/controllers/backendController.js"></script>
+<script src="js/controllers/themeController.js"></script>
+<script src="js/controllers/uploadController.js"></script>
+<script src="js/controllers/voiceController.js"></script>
+<script src="js/controllers/modelsController.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/controllers/learningController.js"></script>
+
+</body>
+</html>

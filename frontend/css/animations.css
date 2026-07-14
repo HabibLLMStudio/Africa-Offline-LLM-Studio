@@ -1,0 +1,283 @@
+/*
+========================================================
+
+Project:
+Local LLM Studio
+
+Version:
+3.0.0
+
+Animations Module
+
+Author:
+Habib Aliyu Yunus
+
+========================================================
+*/
+
+/* ==========================================
+   FADE IN
+========================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ==========================================
+   SLIDE UP
+========================================== */
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+   SLIDE LEFT
+========================================== */
+
+@keyframes slideLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/* ==========================================
+   SLIDE RIGHT
+========================================== */
+
+@keyframes slideRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/* ==========================================
+   SCALE IN
+========================================== */
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.95);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   TYPING
+========================================== */
+
+@keyframes typing{
+
+    0%{
+
+        transform:translateY(0);
+
+        opacity:.4;
+
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+        opacity:.4;
+
+    }
+
+}
+
+/* ==========================================
+   SPIN
+========================================== */
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* ==========================================
+   PULSE
+========================================== */
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   APPLY ANIMATIONS
+========================================== */
+
+.user-message{
+
+    animation:slideRight .25s ease;
+
+}
+
+.ai-message{
+
+    animation:slideLeft .25s ease;
+
+}
+
+.history-item{
+
+    animation:fadeIn .35s ease;
+
+}
+
+.primary-btn:hover{
+
+    animation:pulse .4s;
+
+}
+
+.logo{
+
+    animation:slideUp .6s ease;
+
+}
+
+.top-bar{
+
+    animation:fadeIn .4s ease;
+
+}
+
+#chatArea{
+
+    animation:fadeIn .4s ease;
+
+}
+
+.sidebar{
+
+    animation:slideLeft .4s ease;
+
+}
+
+.profile{
+
+    animation:fadeIn .8s ease;
+
+}
+
+.fade-in-view {
+    animation: fadeInView 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeInView {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

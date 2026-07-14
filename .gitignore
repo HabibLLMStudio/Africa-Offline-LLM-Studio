@@ -1,0 +1,60 @@
+####################################################
+# Local LLM Studio
+# Git Ignore
+####################################################
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+.env/
+.venv/
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary Files
+*.tmp
+*.bak
+
+# Python Build
+build/
+dist/
+*.egg-info/
+
+# Node (Future)
+node_modules/
+
+# Uploaded Models
+llm_models/*.gguf
+llm_models/*.bin
+
+# Cache
+.cache/
+
+# Test Coverage
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/

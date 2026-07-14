@@ -1,0 +1,185 @@
+/*
+========================================================
+
+Project:
+Local LLM Studio
+
+Tagline:
+Offline AI Workspace for Africa
+
+Version:
+3.0.0
+
+Author:
+Habib Aliyu Yunus
+
+Competition:
+Africa Deep Tech Laptop LLM Challenge 2026
+
+========================================================
+*/
+
+/* ==========================================
+   GOOGLE FONT
+========================================== */
+
+:root{
+
+    /* ==========================
+       BRAND COLORS
+    ========================== */
+
+    --primary:#10A37F;
+
+    --primary-dark:#0D8C6D;
+
+    --primary-light:#DDF8F1;
+
+    /* ==========================
+       BACKGROUND COLORS
+    ========================== */
+
+    --background:#F7F7F8;
+
+    --surface:#FFFFFF;
+
+    --sidebar:#202123;
+
+    --sidebar-hover:#2A2B32;
+
+    /* ==========================
+       TEXT COLORS
+    ========================== */
+
+    --text-primary:#111827;
+
+    --text-secondary:#6B7280;
+
+    --text-light:#FFFFFF;
+
+    /* ==========================
+       STATUS COLORS
+    ========================== */
+
+    --success:#22C55E;
+
+    --warning:#F59E0B;
+
+    --danger:#EF4444;
+
+    --info:#3B82F6;
+
+    /* ==========================
+       BORDER
+    ========================== */
+
+    --border:#E5E7EB;
+
+    /* ==========================
+       SHADOWS
+    ========================== */
+
+    --shadow-small:
+        0 2px 6px rgba(0,0,0,.08);
+
+    --shadow-medium:
+        0 8px 20px rgba(0,0,0,.12);
+
+    --shadow-large:
+        0 20px 40px rgba(0,0,0,.18);
+
+    /* ==========================
+       BORDER RADIUS
+    ========================== */
+
+    --radius-small:8px;
+
+    --radius-medium:12px;
+
+    --radius-large:18px;
+
+    --radius-round:999px;
+
+    /* ==========================
+       FONT
+    ========================== */
+
+    --font-family:
+        "Inter",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    /* ==========================
+       FONT SIZE
+    ========================== */
+
+    --font-xs:.75rem;
+
+    --font-sm:.875rem;
+
+    --font-md:1rem;
+
+    --font-lg:1.2rem;
+
+    --font-xl:1.5rem;
+
+    --font-xxl:2rem;
+
+    /* ==========================
+       FONT WEIGHT
+    ========================== */
+
+    --weight-light:300;
+
+    --weight-normal:400;
+
+    --weight-medium:500;
+
+    --weight-semibold:600;
+
+    --weight-bold:700;
+
+    /* ==========================
+       SPACING
+    ========================== */
+
+    --space-1:4px;
+
+    --space-2:8px;
+
+    --space-3:12px;
+
+    --space-4:16px;
+
+    --space-5:20px;
+
+    --space-6:24px;
+
+    --space-7:32px;
+
+    --space-8:40px;
+
+    /* ==========================
+       SIDEBAR
+    ========================== */
+
+    --sidebar-width:280px;
+
+    /* ==========================
+       HEADER
+    ========================== */
+
+    --header-height:70px;
+
+    /* ==========================
+       TRANSITIONS
+    ========================== */
+
+    --transition-fast:.2s;
+
+    --transition-normal:.3s;
+
+    --transition-slow:.5s;
+
+}

@@ -1,0 +1,52 @@
+[
+    {
+        "id": 1,
+        "category": "physics",
+        "title": "Physics",
+        "keywords": [
+            "physics",
+            "force",
+            "motion",
+            "energy"
+        ],
+        "content": "Physics is the branch of science that studies matter, energy, force, motion and their interactions."
+    },
+
+    {
+        "id": 2,
+        "category": "mathematics",
+        "title": "Mathematics",
+        "keywords": [
+            "mathematics",
+            "math",
+            "algebra",
+            "geometry"
+        ],
+        "content": "Mathematics is the science of numbers, quantity, shapes, patterns and logical reasoning."
+    },
+
+    {
+        "id": 3,
+        "category": "computer",
+        "title": "Computer Science",
+        "keywords": [
+            "computer",
+            "software",
+            "programming",
+            "coding"
+        ],
+        "content": "Computer Science is the study of computation, algorithms, software engineering and computer systems."
+    },
+
+    {
+        "id": 4,
+        "category": "nigeria",
+        "title": "Nigeria",
+        "keywords": [
+            "president of nigeria",
+            "nigeria",
+            "abuja"
+        ],
+        "content": "The current President of Nigeria is Bola Ahmed Tinubu."
+    }
+]   
