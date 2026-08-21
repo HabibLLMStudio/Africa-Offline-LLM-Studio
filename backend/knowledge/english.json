@@ -1,0 +1,42 @@
+[
+  {
+    "id": "part-of-speech-noun",
+    "title": "Noun",
+    "category": "grammar",
+    "keywords": ["noun", "nouns", "naming"],
+    "content": "A noun is a naming word. It is used to name a person, place, animal, thing, or idea.",
+    "examples": ["Alice", "Paris", "dog", "computer", "happiness"]
+  },
+  {
+    "id": "part-of-speech-verb",
+    "title": "Verb",
+    "category": "grammar",
+    "keywords": ["verb", "verbs", "action", "state"],
+    "content": "A verb is a doing or action word. It expresses an action, occurrence, or a state of being.",
+    "examples": ["run", "is", "jump", "seem", "write"]
+  },
+  {
+    "id": "part-of-speech-adjective",
+    "title": "Adjective",
+    "category": "grammar",
+    "keywords": ["adjective", "adjectives", "describe", "qualify"],
+    "content": "An adjective is a word that describes, modifies, or qualifies a noun or pronoun.",
+    "examples": ["blue", "tall", "quick", "delicious"]
+  },
+  {
+    "id": "part-of-speech-pronoun",
+    "title": "Pronoun",
+    "category": "grammar",
+    "keywords": ["pronoun", "pronouns", "replace"],
+    "content": "A pronoun is a word used in place of a noun to avoid repetition.",
+    "examples": ["he", "she", "it", "they", "ourselves"]
+  },
+  {
+    "id": "grammar-tense",
+    "title": "Tense",
+    "category": "grammar",
+    "keywords": ["tense", "tenses", "time", "past", "present", "future"],
+    "content": "Tense indicates the time at which an action takes place. The three primary tenses are past, present, and future.",
+    "examples": ["I walked", "I walk", "I will walk"]
+  }
+]

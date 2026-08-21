@@ -1,0 +1,44 @@
+[
+  {
+    "id": "stats-intro",
+    "topic": "Statistics",
+    "keywords": ["statistics", "stats", "data", "mathematics"],
+    "definition": "Statistics is the branch of mathematics concerned with the collection, organization, presentation, analysis, and interpretation of data.",
+    "explanation": "Statistics provides methods for collecting and analyzing data so that meaningful conclusions can be drawn and informed decisions can be made.",
+    "example": "A school analyzes WAEC results to determine students' average performance.",
+    "formula": null,
+    "applications": [
+      "Education",
+      "Medicine",
+      "Business",
+      "Engineering",
+      "Government"
+    ],
+    "exam_tip": "WAEC and JAMB frequently ask candidates to define statistics and identify its applications.",
+    "related_topics": ["Data", "Population", "Sample"]
+  },
+  {
+    "id": "stats-data",
+    "topic": "Data",
+    "keywords": ["data", "raw-facts", "information"],
+    "definition": "Data are raw facts, figures, or observations collected for analysis.",
+    "explanation": "Data become information after they have been processed and interpreted.",
+    "example": "The ages of students in a class constitute data.",
+    "formula": null,
+    "applications": ["Research", "Education", "Business"],
+    "exam_tip": "Differentiate between data and information.",
+    "related_topics": ["Statistics", "Population", "Variable"]
+  },
+  {
+    "id": "stats-population",
+    "topic": "Population",
+    "keywords": ["population", "statistical population", "universe"],
+    "definition": "A population is the complete collection of all individuals or items under study.",
+    "explanation": "A population may be finite or infinite depending on the scope of the study.",
+    "example": "All SS3 students in Nigeria form a population.",
+    "formula": null,
+    "applications": ["Research", "Surveys"],
+    "exam_tip": "Know the difference between population and sample.",
+    "related_topics": ["Sample", "Census"]
+  }
+]

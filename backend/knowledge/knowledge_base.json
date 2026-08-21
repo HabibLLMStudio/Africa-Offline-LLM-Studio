@@ -1,52 +1,208 @@
-[
-    {
-        "id": 1,
-        "category": "physics",
-        "title": "Physics",
-        "keywords": [
-            "physics",
-            "force",
-            "motion",
-            "energy"
-        ],
-        "content": "Physics is the branch of science that studies matter, energy, force, motion and their interactions."
-    },
+"""Knowledge Service Module.
 
-    {
-        "id": 2,
-        "category": "mathematics",
-        "title": "Mathematics",
-        "keywords": [
-            "mathematics",
-            "math",
-            "algebra",
-            "geometry"
-        ],
-        "content": "Mathematics is the science of numbers, quantity, shapes, patterns and logical reasoning."
-    },
+Provides a structured way to load local JSON knowledge bases and query them
+using optimized subject detection and keyword matching.
+"""
 
-    {
-        "id": 3,
-        "category": "computer",
-        "title": "Computer Science",
-        "keywords": [
-            "computer",
-            "software",
-            "programming",
-            "coding"
-        ],
-        "content": "Computer Science is the study of computation, algorithms, software engineering and computer systems."
-    },
+import json 
+import logging
+import re
+from pathlib import Path
+from typing import Dict, Any, List, Pattern
 
-    {
-        "id": 4,
-        "category": "nigeria",
-        "title": "Nigeria",
-        "keywords": [
-            "president of nigeria",
-            "nigeria",
-            "abuja"
+# Configure logging
+logger = logging.getLogger(__name__)
+
+
+# =====================================================================
+# MODULE HELPER FUNCTIONS
+# =====================================================================
+def _make_boundary_pattern(keyword: str) -> str:
+    """Creates a regex pattern that safely matches keywords containing non-word characters."""
+    escaped = re.escape(keyword.lower())
+
+    start_boundary = r"(?<!\w)" if keyword[0].isalnum() else ""
+    end_boundary = (
+        r"(?!\w)"
+        if keyword[-1].isalnum()
+        else r"(?=\s|$|[.,!?;])"
+    )
+
+    return f"{start_boundary}{escaped}{end_boundary}"
+
+
+class KnowledgeService:
+    """A service that manages a local knowledge base and performs keyword search."""
+
+    # Subject definitions
+    SUBJECTS: Dict[str, List[str]] = {
+        "MATHEMATICS": [
+            "math", "mathematics", "algebra", "geometry", "trigonometry",
+            "calculus", "probability", "indices", "logarithm",
+            "equation", "function", "matrix", "vector", "integration",
+            "differentiation", "surd", "sequence", "series", "angle",
+            "circle", "triangle", "polygon", "coordinate", "graph",
+            "quadratic", "simultaneous", "factorization"
         ],
-        "content": "The current President of Nigeria is Bola Ahmed Tinubu."
+        "PHYSICS": [
+            "physics", "force", "motion", "velocity", "acceleration",
+            "newton", "energy", "work", "power", "momentum",
+            "electricity", "current", "voltage", "resistance",
+            "wave", "light", "sound", "heat", "thermodynamics",
+            "pressure", "gravity", "projectile", "oscillation"
+        ],
+        "CHEMISTRY": [
+            "chemistry", "acid", "base", "salt", "atom",
+            "molecule", "compound", "reaction", "equation",
+            "hydrocarbon", "organic", "inorganic",
+            "periodic table", "alkane", "alkene", "alkyne",
+            "electrolysis", "oxidation", "reduction",
+            "mole", "stoichiometry"
+        ],
+        "BIOLOGY": [
+            "biology", "cell", "osmosis", "photosynthesis",
+            "respiration", "ecology", "genetics", "dna",
+            "rna", "enzyme", "tissue", "organ",
+            "blood", "plant", "animal", "evolution",
+            "respiratory", "circulatory", "digestive"
+        ],
+        "ENGLISH": [
+            "english", "noun", "verb", "adjective",
+            "pronoun", "adverb", "grammar", "essay",
+            "letter", "comprehension", "synonym",
+            "antonym", "tense", "sentence", "clause",
+            "phrase", "vocabulary", "speech"
+        ],
+        "STATISTICS": [
+            "statistics", "data", "mean", "median",
+            "mode", "variance", "standard deviation",
+            "probability distribution", "sample",
+            "population", "frequency", "histogram",
+            "chart", "graph", "regression"
+        ],
+        "COMPUTER SCIENCE": [
+            "computer", "computer science", "algorithm",
+            "flowchart", "database", "network",
+            "operating system", "cpu", "ram",
+            "compiler", "software", "hardware",
+            "binary", "hexadecimal", "internet",
+            "cybersecurity"
+        ],
+        "PROGRAMMING": [
+            "python", "java", "javascript", "php",
+            "html", "css", "c++", "c#", "sql",
+            "react", "node", "django", "flask",
+            "programming", "coding", "function",
+            "class", "object", "loop", "variable",
+            "array", "list", "dictionary"
+        ]
     }
-]   
+
+    # Pre-compile patterns at the class level once using the requested format
+    SUBJECT_PATTERNS: Dict[str, Pattern[str]] = {
+        subject: re.compile(
+            "|".join(_make_boundary_pattern(kw) for kw in keywords),
+            re.IGNORECASE,
+        )
+        for subject, keywords in SUBJECTS.items()
+    }
+
+    def __init__(self, database_path: Path | str | None = None) -> None:
+        """Initializes the service and loads the knowledge base.
+
+        Args:
+            database_path: Custom path to the JSON database. Defaults to
+                           '../../knowledge/knowledge_base.json' relative to this file.
+        """
+        if database_path:
+            self.database = Path(database_path).resolve()
+        else:
+            # Fixed Path: Goes up 2 levels (exits services/ and backend/) to reach root directory
+            self.database = (Path(__file__).parent / ".." / ".." / "knowledge" / "knowledge_base.json").resolve()
+
+        self.data: List[Dict[str, Any]] = self._load()
+
+    def _load(self) -> List[Dict[str, Any]]:
+        """Loads the JSON data from the database file path."""
+        if not self.database.exists():
+            logger.error("Knowledge base file not found at: %s", self.database)
+            return []
+
+        try:
+            with open(self.database, "r", encoding="utf-8") as file:
+                data = json.load(file)
+                if not isinstance(data, list):
+                    logger.warning("Expected JSON list in database, got: %s", type(data))
+                    return []
+                return data
+        except json.JSONDecodeError as e:
+            logger.error("Failed to parse JSON database: %s", e)
+            return []
+        except Exception as e:
+            logger.critical("Unexpected error loading knowledge base: %s", e)
+            return []
+
+    def detect_subject(self, question: str) -> str:
+        """Detects the subject classification using keyword density scoring."""
+        if not question or not question.strip():
+            return "GENERAL"
+
+        scores: Dict[str, int] = {}
+        for subject, pattern in self.SUBJECT_PATTERNS.items():
+            scores[subject] = len(pattern.findall(question))
+
+        best_subject = max(scores, key=lambda k: scores[k])
+        
+        if scores[best_subject] == 0:
+            return "GENERAL"
+
+        return best_subject
+
+    def search(self, question: str, subject: str | None = None) -> Dict[str, Any]:
+        """Search the knowledge base using the detected subject first,
+        then match keywords inside that subject only.
+        """
+        if subject is None:
+            subject = self.detect_subject(question)
+
+        question = question.lower()
+        matches = []
+
+        if not self.data:
+            return {
+                "found": False,
+                "subject": subject,
+                "answer": ""
+            }
+
+        for item in self.data:
+            # Skip entries from other subjects
+            item_subject = item.get("subject", "")
+            if str(item_subject).upper() != str(subject).upper():
+                continue
+
+            for keyword in item.get("keywords", []):
+                if keyword.lower() in question:
+                    matches.append(item["content"])
+                    break
+
+        if matches:
+            return {
+                "found": True,
+                "subject": subject,
+                "answer": "\n\n".join(matches)
+            }
+
+        return {
+            "found": False,
+            "subject": subject,
+            "answer": ""
+        }
+
+
+# =====================================================================
+# EXPOSE SINGLETON INSTANCE FOR BACKWARD COMPATIBILITY
+# =====================================================================
+# This instantiates the service automatically upon module import so that 
+# "from services.knowledge_service import knowledge" works seamlessly.
+knowledge = KnowledgeService()

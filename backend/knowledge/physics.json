@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "topic": "Newton's First Law",
+    "keywords": [
+      "newton first law",
+      "first law of motion",
+      "law of inertia"
+    ],
+    "answer": "Newton's First Law of Motion states that a body remains at rest or continues moving with uniform velocity in a straight line unless acted upon by an external force.",
+    "tags": [
+      "physics",
+      "motion",
+      "newton"
+    ]
+  },
+  {
+    "id": 2,
+    "topic": "Velocity",
+    "keywords": [
+      "velocity"
+    ],
+    "answer": "Velocity is the rate of change of displacement with time.",
+    "tags": [
+      "physics",
+      "kinematics"
+    ]
+  },
+  {
+    "id": 3,
+    "topic": "Acceleration",
+    "keywords": [
+      "acceleration"
+    ],
+    "answer": "Acceleration is the rate of change of velocity with time.",
+    "tags": [
+      "physics",
+      "kinematics"
+    ]
+  }
+]

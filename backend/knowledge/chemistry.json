@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "topic": "Hydrocarbons",
+    "keywords": [
+      "hydrocarbon",
+      "hydrocarbons"
+    ],
+    "answer": "Hydrocarbons are organic compounds made up entirely of carbon and hydrogen atoms.",
+    "tags": [
+      "chemistry",
+      "organic chemistry"
+    ]
+  },
+  {
+    "id": 2,
+    "topic": "Acids",
+    "keywords": [
+      "acid",
+      "acids"
+    ],
+    "answer": "An acid is a substance that produces hydrogen ions (H⁺) in aqueous solution.",
+    "tags": [
+      "chemistry"
+    ]
+  }
+]

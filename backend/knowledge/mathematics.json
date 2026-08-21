@@ -1,0 +1,110 @@
+[
+    {
+        "id": "math_001",
+        "subject": "Mathematics",
+        "topic": "Introduction to Mathematics",
+        "subtopic": "Definition",
+        "keywords": [
+            "what is mathematics",
+            "define mathematics",
+            "meaning of mathematics",
+            "mathematics definition"
+        ],
+        "answer": "Mathematics is the branch of science that studies numbers, quantities, shapes, patterns, structures, logical reasoning, and their relationships. It provides tools for solving problems in science, engineering, technology, economics, and everyday life.",
+        "formula": null,
+        "example": "Examples of mathematics include arithmetic, algebra, geometry, trigonometry, calculus, and statistics.",
+        "difficulty": "Beginner",
+        "tags": [
+            "introduction",
+            "definition",
+            "basics"
+        ],
+        "related_topics": [
+            "Algebra",
+            "Geometry",
+            "Calculus"
+        ]
+    },
+
+    {
+        "id": "math_002",
+        "subject": "Mathematics",
+        "topic": "Calculus",
+        "subtopic": "Differentiation",
+        "keywords": [
+            "differentiate",
+            "differentiation",
+            "derivative",
+            "find derivative",
+            "what is differentiation",
+            "define differentiation"
+        ],
+        "answer": "Differentiation is a branch of calculus used to determine the rate at which a function changes with respect to a variable. It is widely used in physics, engineering, economics, and optimization problems.",
+        "formula": "d/dx(x² + 4x) = 2x + 4",
+        "example": "If y = x² + 4x, then dy/dx = 2x + 4.",
+        "difficulty": "Intermediate",
+        "tags": [
+            "calculus",
+            "derivatives",
+            "rate of change"
+        ],
+        "related_topics": [
+            "Integration",
+            "Limits"
+        ]
+    },
+
+    {
+        "id": "math_003",
+        "subject": "Mathematics",
+        "topic": "Calculus",
+        "subtopic": "Integration",
+        "keywords": [
+            "integration",
+            "integrate",
+            "integral",
+            "what is integration",
+            "define integration"
+        ],
+        "answer": "Integration is a branch of calculus concerned with finding the accumulation of quantities, such as the area under a curve. It is the inverse operation of differentiation.",
+        "formula": "∫2x dx = x² + C",
+        "example": "The integral of 2x with respect to x is x² + C.",
+        "difficulty": "Intermediate",
+        "tags": [
+            "calculus",
+            "integration",
+            "area under curve"
+        ],
+        "related_topics": [
+            "Differentiation",
+            "Limits"
+        ]
+    },
+
+    {
+        "id": "math_004",
+        "subject": "Mathematics",
+        "topic": "Algebra",
+        "subtopic": "Quadratic Equations",
+        "keywords": [
+            "quadratic equation",
+            "quadratic",
+            "define quadratic equation",
+            "what is quadratic equation"
+        ],
+        "answer": "A quadratic equation is a polynomial equation of degree two, generally written in the form ax² + bx + c = 0, where a ≠ 0.",
+        "formula": "ax² + bx + c = 0",
+        "example": "Solve x² − 5x + 6 = 0. The solutions are x = 2 and x = 3.",
+        "difficulty": "Beginner",
+        "tags": [
+            "algebra",
+            "quadratic",
+            "polynomials"
+        ],
+        "related_topics": [
+            "Factoring",
+            "Completing the Square",
+            "Quadratic Formula"
+        ]
+    }
+]

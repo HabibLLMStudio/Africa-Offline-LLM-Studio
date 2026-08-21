@@ -1,0 +1,37 @@
+[
+  {
+    "id": "tech-python",
+    "title": "Python",
+    "type": "programming-language",
+    "keywords": ["python", "py", "scripting", "backend", "interpreted"],
+    "content": "A high-level, interpreted programming language known for its simplicity, readability, and versatility in web development, data science, and automation."
+  },
+  {
+    "id": "tech-javascript",
+    "title": "JavaScript",
+    "type": "programming-language",
+    "keywords": ["javascript", "js", "ecmascript", "frontend", "web", "scripting"],
+    "content": "A high-level, dynamic programming language primarily used to create interactive and complex features on web pages."
+  },
+  {
+    "id": "tech-html",
+    "title": "HTML",
+    "type": "markup-language",
+    "keywords": ["html", "hypertext markup language", "markup", "structure", "web page"],
+    "content": "The standard markup language used to structure and organize content on the web, defining elements like headings, paragraphs, and links."
+  },
+  {
+    "id": "tech-css",
+    "title": "CSS",
+    "type": "style-sheet-language",
+    "keywords": ["css", "cascading style sheets", "styling", "design", "layout", "styles"],
+    "content": "A stylesheet language used to describe the presentation, design, and layout of a document written in HTML."
+  },
+  {
+    "id": "tech-sql",
+    "title": "SQL",
+    "type": "query-language",
+    "keywords": ["sql", "structured query language", "database", "query", "relational", "rdbms"],
+    "content": "A standardized query language used to manage, manipulate, and retrieve data stored in relational database management systems."
+  }
+]

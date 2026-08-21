@@ -1,0 +1,42 @@
+[
+  {
+    "id": "term-computer",
+    "title": "Computer",
+    "category": "hardware",
+    "keywords": ["computer", "pc", "device", "system"],
+    "content": "An electronic device that accepts raw data, processes it according to instructions, stores it, and produces meaningful output.",
+    "tags": ["fundamental", "overview"]
+  },
+  {
+    "id": "term-hardware",
+    "title": "Hardware",
+    "category": "hardware",
+    "keywords": ["hardware", "physical", "components", "parts"],
+    "content": "The physical, tangible components of a computer system, such as the motherboard, hard drive, and keyboard.",
+    "tags": ["fundamental"]
+  },
+  {
+    "id": "term-software",
+    "title": "Software",
+    "category": "software",
+    "keywords": ["software", "programs", "applications", "instructions"],
+    "content": "A collection of instructions, data, or programs used to operate computers and execute specific tasks.",
+    "tags": ["fundamental"]
+  },
+  {
+    "id": "term-cpu",
+    "title": "CPU (Central Processing Unit)",
+    "category": "hardware",
+    "keywords": ["cpu", "processor", "brain", "central processing unit"],
+    "content": "The primary component of a computer that acts as its \"brain,\" executing instructions and coordinating the flow of data.",
+    "tags": ["core-component"]
+  },
+  {
+    "id": "term-operating-system",
+    "title": "Operating System",
+    "category": "software",
+    "keywords": ["operating system", "os", "windows", "linux", "macos"],
+    "content": "System software that manages computer hardware, software resources, and provides common services for computer programs.",
+    "tags": ["core-component"]
+  }
+]
