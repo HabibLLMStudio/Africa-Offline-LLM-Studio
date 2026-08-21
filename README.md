@@ -1,3 +1,29 @@
+"""
+=========================================================
+Africa Offline AI Studio
+
+Ollama API Connector
+
+Author:
+    Habib Aliyu Yunus
+
+Challenge:
+    Africa Deep Tech Laptop LLM Challenge 2026
+
+Description
+-----------
+Robust HTTP client connector communicating with local Ollama
+instances for offline inference generation with extended
+timeout thresholds and keep-alive caching.
+=========================================================
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Any, Dict, Optional
+import requests
+...
 # 🚀 Local LLM Studio
 
 ### Offline AI Workspace for Education, Software Development & Productivity

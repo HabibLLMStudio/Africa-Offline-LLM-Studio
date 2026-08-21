@@ -1,0 +1,19 @@
+﻿{
+  "project_name": "Local LLM Studio",
+  "challenge": "Africa Deep Tech Laptop LLM Challenge 2026",
+  "author": "Habib Aliyu Yunus",
+  "organization": "Habibtech",
+  "system_architecture": {
+    "orchestrator_version": "2.0.0",
+    "router": "Multi-Engine Domain Router",
+    "primary_models": {
+      "programming": "qwen2.5-coder:1.5b",
+      "math": "qwen2-math:1.5b",
+      "general": "llama3.2:1b"
+    },
+    "hardware_constraints": {
+      "ram_limit_gb": 7.0,
+      "execution_mode": "CPU/Offline"
+    }
+  }
+}
