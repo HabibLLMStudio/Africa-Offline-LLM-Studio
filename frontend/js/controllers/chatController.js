@@ -1,141 +1,187 @@
 /*
 ========================================================
-
 Project     : Local LLM Studio
-Version     : 6.0.0 (Production Clean)
 Author      : Habib Aliyu Yunus
 Competition : Africa Deep Tech Laptop LLM Challenge 2026
 
-Professional Chat Controller (Production Ready - Fixed UI Sync Bug)
-
+Chat Controller (Unified Interface Entry Point Pipeline)
 ========================================================
 */
 
 "use strict";
 
 const ChatController = {
-    isSending: false,
-
+    /**
+     * Core Controller Initialization
+     */
     init() {
-        console.log("✅ Chat Controller Initialized and Listening.");
+        console.log("chatController.js: Chat Controller Ready");
+        this.initToolbarControls();
+    },
+
+    /* ==========================================
+        TOOLBAR & STATE PERSISTENCE CONTROLS
+    ========================================== */
+    initToolbarControls() {
+        const modelSelect = document.getElementById("modelSelect");
+        const languageSelect = document.getElementById("languageSelect");
+        const modeSelect = document.getElementById("modeSelect");
+        const questionInput = document.getElementById("question") || document.getElementById("chatInput");
+
+        const controls = [
+            { el: modelSelect, key: "studio_selected_model" },
+            { el: languageSelect, key: "studio_selected_language" },
+            { el: modeSelect, key: "studio_selected_mode" }
+        ];
+
+        // Restore saved user selections from LocalStorage
+        controls.forEach(({ el, key }) => {
+            if (!el) return;
+            const savedValue = localStorage.getItem(key);
+            if (savedValue) {
+                el.value = savedValue;
+            }
+
+            // Persist selection changes and trigger placeholder updates
+            el.addEventListener("change", (e) => {
+                localStorage.setItem(key, e.target.value);
+                if (el === modeSelect) {
+                    this.updateInputPlaceholder(e.target.value, questionInput);
+                }
+            });
+        });
+
+        // Set initial placeholder based on restored mode selection
+        if (modeSelect && questionInput) {
+            this.updateInputPlaceholder(modeSelect.value, questionInput);
+        }
     },
 
     /**
-     * Sends the user's question to the Local LLM API backend.
-     * @param {string|null} question - Optional hardcoded question string.
+     * Dynamically update input placeholder depending on operation mode
      */
-    async send(question = null) {
-        // 1. Prevent concurrent rapid clicks / double submission
-        if (this.isSending) {
-            console.warn("[ChatController] Blocked duplicate message transmission request.");
-            return;
-        }
+    updateInputPlaceholder(mode, inputElement) {
+        if (!inputElement) return;
 
-        // 2. Resolve target question from input if not passed explicitly
-        const uiMap = window.UI || {};
-        if (!question && uiMap.questionInput) {
-            question = uiMap.questionInput.value.trim();
+        switch (mode) {
+            case "code_breakdown":
+                inputElement.placeholder = "Paste code snippet, function, or error log to analyze...";
+                break;
+            case "math":
+                inputElement.placeholder = "Enter equation, calculus problem, or proof...";
+                break;
+            case "general":
+            default:
+                inputElement.placeholder = "Ask anything in your selected language...";
+                break;
         }
+    },
 
-        // 3. Fail silently if message space is completely empty
-        if (!question) return;
+    /**
+     * Helper to extract active toolbar configurations
+     */
+    getActiveChatConfig() {
+        return {
+            model: document.getElementById("modelSelect")?.value || "qwen2-math:1.5b",
+            language: document.getElementById("languageSelect")?.value || "English",
+            mode: document.getElementById("modeSelect")?.value || "general"
+        };
+    },
+
+    /* ==========================================
+        INTERFACE HOOK ALIASES FOR UI.JS
+    ========================================== */
+    send() {
+        this.handleUserMessage();
+    },
+
+    sendMessage() {
+        this.handleUserMessage();
+    },
+
+    /* ==========================================
+        CORE DATA INGESTION & DISPATCH PIPELINE
+    ========================================== */
+    async handleUserMessage() {
+        // Match the exact ID getter from UI.js ("question")
+        const chatInput = document.getElementById("question") || document.getElementById("chatInput");
+        if (!chatInput) return;
+
+        const messageText = chatInput.value.trim();
+        if (!messageText) return;
+
+        // Retrieve current active configuration state
+        const config = this.getActiveChatConfig();
+
+        // 1. Render user message in UI layout via unified UI framework
+        if (window.UI && typeof UI.addUserMessage === "function") {
+            UI.addUserMessage(messageText);
+        }
+        
+        // Clear input frame viewport
+        chatInput.value = ""; 
+
+        // 2. Render loading status via unified UI framework
+        if (window.UI && typeof UI.showTyping === "function") {
+            UI.showTyping();
+        }
 
         try {
-            // Set sending guard lock state
-            this.isSending = true;
+            // Resolve base URL safely from Config Engine or fallback to relative route
+            const baseUrl = (window.CONFIG && window.CONFIG.API_BASE_URL) ? window.CONFIG.API_BASE_URL : "";
+            const endpoint = `${baseUrl}/api/chat`;
 
-            // 4. Update UI dynamically for the User Message
-            if (typeof uiMap.showChat === "function") uiMap.showChat();
-            if (typeof uiMap.addUserMessage === "function") uiMap.addUserMessage(question);
+            const response = await fetch(endpoint, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    message: messageText,
+                    prompt: messageText,
+                    model: config.model,
+                    language: config.language,
+                    mode: config.mode
+                })
+            });
+
+            // Remove loading indicator placeholder
+            if (window.UI && typeof UI.removeTyping === "function") {
+                UI.removeTyping();
+            }
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.detail || `Server exception (Status code: ${response.status})`);
+            }
+
+            const data = await response.json();
             
-            // 5. Append interaction state to Local Storage History safely
-            if (window.HistoryManager && typeof HistoryManager.addMessage === "function") {
-                try {
-                    HistoryManager.addMessage("user", question);
-                } catch (histError) {
-                    console.error("[ChatController] HistoryManager user log error:", histError);
-                }
-            }
-
-            // 6. Reset Input textarea & activate processing animations
-            if (uiMap.questionInput) uiMap.questionInput.value = "";
-            if (typeof uiMap.showTyping === "function") uiMap.showTyping();
-
-            console.log(`[ChatController] Dispatching prompt payload to Local API Backend...`);
-
-            // 7. Request execution handoff to Backend
-            let response = null;
-            const apiEngine = window.API || {};
+            // 3. Render the valid LLM response back to user viewport
+            const modelResponse = data.response || data.reply || data.message || data.answer;
             
-            if (typeof apiEngine.ask === "function") {
-                response = await apiEngine.ask(question);
-            } else {
-                throw new Error("API module or API.ask handler is undefined on global scope.");
-            }
-            
-            console.log("[ChatController] Received payload reply from API:", response);
-
-            // 8. Demolish typing placeholder once response lands
-            if (typeof uiMap.removeTyping === "function") uiMap.removeTyping();
-
-            // 9. Safely extract AI content block mapping keys (Handles both object or string returns)
-            let answer = "No response received from the model.";
-            if (response) {
-                if (typeof response === "string") {
-                    answer = response;
-                } else if (response.answer) {
-                    answer = response.answer;
-                } else if (response.message) {
-                    answer = response.message;
-                } else if (typeof response === "object") {
-                    answer = JSON.stringify(response);
-                }
-            }
-
-            // 10. Update UI text block container with model reply
-            if (typeof uiMap.addAIMessage === "function") {
-                uiMap.addAIMessage(answer);
-            }
-
-            // 11. Log systemic assistant state history
-            if (window.HistoryManager && typeof HistoryManager.addMessage === "function") {
-                try {
-                    HistoryManager.addMessage("assistant", answer);
-                } catch (histError) {
-                    console.error("[ChatController] HistoryManager assistant log error:", histError);
-                }
+            if (window.UI && typeof UI.addAIMessage === "function") {
+                UI.addAIMessage(modelResponse);
             }
 
         } catch (error) {
-            console.error("[ChatController Critical Failure]:", error);
+            console.error("❌ [Chat Pipeline Exception Details]:", error);
             
-            // Clean up visual states gracefully on system exceptions
-            if (typeof uiMap.removeTyping === "function") uiMap.removeTyping();
-            if (typeof uiMap.addAIMessage === "function") {
-                uiMap.addAIMessage("❌ Unable to connect to your Local AI Backend. Verify your Python engine server status.");
+            if (window.UI && typeof UI.removeTyping === "function") {
+                UI.removeTyping();
             }
             
-        } finally {
-            // Drop thread locks cleanly 
-            this.isSending = false;
+            if (window.UI && typeof UI.addAIMessage === "function") {
+                UI.addAIMessage("❌ Unable to connect to your Local AI Backend. Verify your Python engine server status.");
+            }
         }
-    },
-
-    clear() {
-        console.log("🆕 Initializing New Conversation Workspace...");
-        if (window.HistoryManager) {
-            HistoryManager.newConversation();
-        }
-    },
-
-    stop() {
-        this.isSending = false;
-        const uiMap = window.UI || {};
-        if (typeof uiMap.removeTyping === "function") uiMap.removeTyping();
-        console.log("🛑 Inference stream generation cycle stopped by user selection.");
     }
 };
 
-// Global scope attachment
+// Safe DOM initialization listener
+document.addEventListener("DOMContentLoaded", () => {
+    ChatController.init();
+});
+
 window.ChatController = ChatController;
-console.log("Chat Controller Ready");

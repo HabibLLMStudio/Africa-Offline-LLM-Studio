@@ -1,63 +1,56 @@
 /*
 ========================================================
-
 Project     : Local LLM Studio
-Version     : 6.0.0
 Author      : Habib Aliyu Yunus
 Competition : Africa Deep Tech Laptop LLM Challenge 2026
 
-Application Configuration (Fixed & Global Scope Connected)
-
+Unified Environment Configuration Matrix
 ========================================================
 */
 
 "use strict";
 
-const CONFIG = {
+(function (globalScope) {
+    // Safely extract origin or fallback to local backend port
+    const getBaseUrl = () => {
+        if (typeof window !== "undefined" && window.location && window.location.origin) {
+            if (window.location.origin.startsWith("http")) {
+                return window.location.origin;
+            }
+        }
+        return "http://127.0.0.1:8000";
+    };
 
-    APP: {
-        NAME: "Local LLM Studio",
-        VERSION: "6.0.0",
-        AUTHOR: "Habib Aliyu Yunus"
-    },
+    const UnifiedConfig = Object.freeze({
+        API_BASE_URL: getBaseUrl(),
+        DEFAULT_THEME: "dark",
+        SYSTEM_VERSION: "v6.0.0",
+        
+        // Model Mappings for Local Ollama Engine
+        DEFAULT_MODEL: "llama3.2:1b",
+        AVAILABLE_MODELS: Object.freeze({
+            "stem": "qwen2-math:1.5b",
+            "general": "llama3.2:1b",
+            "coding": "qwen2.5-coder:1.5b",
+            "mistral": "qwen2.5-coder:1.5b" // Fallback mapping for legacy references
+        }),
+        
+        // API Route Matrix
+        ENDPOINTS: Object.freeze({
+            HEALTH: "/health",
+            CHAT: "/chat",
+            DOCUMENTS: "/documents"
+        })
+    });
 
-    API: {
-        BASE_URL: "http://127.0.0.1:8000",
-        ASK_ENDPOINT: "/chat/ask",
-        HEALTH_ENDPOINT: "/"
-    },
+    // Expose config namespaces globally
+    globalScope.CONFIG = UnifiedConfig;
+    globalScope.AppConfig = UnifiedConfig;
 
-    MODEL: {
-        NAME: "TinyLlama",
-        VERSION: "1.1B"
-    },
-
-    STORAGE: {
-        HISTORY_KEY: "llm_history",
-        SETTINGS_KEY: "llm_settings",
-        THEME_KEY: "llm_theme"
-    },
-
-    CHAT: {
-        MAX_HISTORY: 100,
-        AUTO_SCROLL: true,
-        SHOW_TYPING: true
-    },
-
-    UI: {
-        DEFAULT_THEME: "light"
+    // Node.js module export fallback
+    if (typeof module !== "undefined" && module.exports) {
+        module.exports = UnifiedConfig;
     }
 
-};
-
-// Protect the configuration structure from unexpected alterations
-Object.freeze(CONFIG);
-
-// 🟢 FIX: Expose the config object to the global window scope so api.js can see it!
-window.CONFIG = CONFIG;
-
-console.log(
-    `${CONFIG.APP.NAME} v${CONFIG.APP.VERSION}`
-);
-
-console.log("Configuration Loaded Successfully.");
+    console.log(`[Config Engine] Dynamic origin anchored to: ${UnifiedConfig.API_BASE_URL}`);
+})(typeof window !== "undefined" ? window : global);

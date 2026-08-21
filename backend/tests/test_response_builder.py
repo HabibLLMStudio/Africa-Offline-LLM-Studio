@@ -1,10 +1,13 @@
-import sys
+﻿import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-from services.response_builder import build_chat_response
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from backend.response_builder import build_chat_response
 
 
 class ResponseBuilderTests(unittest.TestCase):
@@ -13,27 +16,52 @@ class ResponseBuilderTests(unittest.TestCase):
         response = build_chat_response(
             question="What are complementary angles?",
             answer="They add up to 90 degrees.",
-            knowledge_result={"found": False, "answer": ""},
-            document_chunks=["Complementary angles add up to 90 degrees."],
+            metadata={
+                "knowledge_used": False,
+                "document_used": True,
+                "feedback": "documents",
+            },
         )
 
-        self.assertEqual(response["question"], "What are complementary angles?")
-        self.assertFalse(response["knowledge_used"])
-        self.assertTrue(response["document_used"])
-        self.assertEqual(response["answer"], "They add up to 90 degrees.")
-        self.assertEqual(response["feedback"], "documents")
+        self.assertEqual(
+            response["question"],
+            "What are complementary angles?",
+        )
 
-    def test_marks_knowledge_usage_when_knowledge_was_found(self):
+        self.assertFalse(response["metadata"]["knowledge_used"])
+        self.assertTrue(response["metadata"]["document_used"])
+        self.assertEqual(
+            response["metadata"]["feedback"],
+            "documents",
+        )
+
+    def test_builds_standard_chat_response(self):
         response = build_chat_response(
             question="What is physics?",
             answer="Physics studies matter and energy.",
-            knowledge_result={"found": True, "answer": "Physics studies matter and energy."},
-            document_chunks=[],
+            metadata={
+                "knowledge_used": True,
+                "document_used": False,
+                "feedback": "knowledge",
+            },
         )
 
-        self.assertTrue(response["knowledge_used"])
-        self.assertFalse(response["document_used"])
-        self.assertEqual(response["feedback"], "knowledge")
+        self.assertEqual(
+            response["question"],
+            "What is physics?",
+        )
+
+        self.assertEqual(
+            response["answer"],
+            "Physics studies matter and energy.",
+        )
+
+        self.assertTrue(response["metadata"]["knowledge_used"])
+        self.assertFalse(response["metadata"]["document_used"])
+        self.assertEqual(
+            response["metadata"]["feedback"],
+            "knowledge",
+        )
 
 
 if __name__ == "__main__":

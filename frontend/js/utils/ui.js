@@ -81,7 +81,7 @@ const UI = {
 
         const div = document.createElement("div");
         div.className = "ai-message";
-        div.textContent = message;
+        div.innerHTML = formatAIResponse(message);
 
         this.chatBox.appendChild(div);
         this.scrollBottom();
@@ -179,8 +179,30 @@ const UI = {
 window.UI = UI;
 
 document.addEventListener("DOMContentLoaded", () => {
+
     UI.init();
+
+    // Send button
+    if (UI.sendButton) {
+        UI.sendButton.addEventListener("click", () => {
+            console.log("🟢 Send button clicked");
+            ChatController.send();
+        });
+    }
+
+    // Press Enter
+    if (UI.questionInput) {
+        UI.questionInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                console.log("🟢 Enter key pressed");
+                ChatController.send();
+            }
+        });
+    }
+
     console.log("✅ UI Manager Fully Initialized and Bound.");
+
 });
 
 /**
@@ -189,23 +211,86 @@ document.addEventListener("DOMContentLoaded", () => {
  * @returns {string} Safe HTML Output
  */
 function formatAIResponse(rawText) {
-    if (!rawText) return '';
 
-    // 1. Parse LaTeX Blocks ($$...$$ for blocks, $...$ for inline formulas)
+    if (!rawText)
+        return "";
+
+    /*
+    ==========================================
+    Handle backend JSON response
+    ==========================================
+    */
+
+    if (typeof rawText === "object") {
+
+        if (rawText.answer) {
+            rawText = rawText.answer;
+        } else {
+            rawText = JSON.stringify(rawText, null, 2);
+        }
+
+    }
+
+    /*
+    ==========================================
+    Ensure string
+    ==========================================
+    */
+
+    rawText = String(rawText);
+
+    /*
+    ==========================================
+    Render Math
+    ==========================================
+    */
+
     let processedText = rawText
-        .replace(/\$\$(.+?)\$\$/g, (match, equation) => {
-            try { return `<div class="math-block">${katex.renderToString(equation, { displayMode: true })}</div>`; }
-            catch (e) { return match; }
+
+        .replace(/\$\$(.+?)\$\$/gs, (match, equation) => {
+
+            try {
+
+                return `<div class="math-block">${katex.renderToString(equation,{
+                    displayMode:true
+                })}</div>`;
+
+            } catch {
+
+                return match;
+
+            }
+
         })
-        .replace(/\$(.+?)\$/g, (match, equation) => {
-            try { return `<span class="math-inline">${katex.renderToString(equation, { displayMode: false })}</span>`; }
-            catch (e) { return match; }
+
+        .replace(/\$(.+?)\$/gs, (match, equation) => {
+
+            try {
+
+                return `<span class="math-inline">${katex.renderToString(equation,{
+                    displayMode:false
+                })}</span>`;
+
+            } catch {
+
+                return match;
+
+            }
+
         });
 
-    // 2. Parse Standard Markdown blocks safely via marked
-    if (typeof marked !== 'undefined') {
+    /*
+    ==========================================
+    Markdown
+    ==========================================
+    */
+
+    if (typeof marked !== "undefined") {
+
         return marked.parse(processedText);
+
     }
 
     return processedText;
+
 }

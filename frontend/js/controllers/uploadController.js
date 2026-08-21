@@ -1,75 +1,59 @@
 /*
 ========================================================
+Project     : Local LLM Studio
+Author      : Habib Aliyu Yunus
+Competition : Africa Deep Tech Laptop LLM Challenge 2026
 
-Project    : Local LLM Studio
-Version    : 6.5.0 (Production Multi-Format Clean)
-Author     : Habib Aliyu Yunus
-Competition: Africa Deep Tech Laptop LLM Challenge 2026
-
-Upload Controller (Multi-Format Offline Text Extraction Pipeline)
-
+Upload Controller (Normalized API Response Processing Layout)
 ========================================================
 */
 
 "use strict";
 
-// Configure pdf.js worker location globally
-if (window['pdfjs-dist/build/pdf']) {
-    window['pdfjs-dist/build/pdf'].GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
-}
-
 const UploadController = {
-    supportedFiles: [".txt", ".md", ".csv", ".json", ".pdf", ".docx", ".png", ".jpg", ".jpeg"],
+    supportedFiles: [".txt", ".md", ".csv", ".json", ".pdf", ".docx"],
     indexedDocuments: [],
 
-    init() {
-        const savedDocs = localStorage.getItem("studio_indexed_documents");
-        if (savedDocs) {
-            try {
-                this.indexedDocuments = JSON.parse(savedDocs);
-            } catch (e) {
-                this.indexedDocuments = [];
-            }
-        }
-        
-        this.initializeChatInputEvents();
+    async init() {
         this.initializePortalEvents();
-        this.renderDocumentTable();
-        
-        console.log("✅ Multi-Format Upload Controller Synchronized.");
-    },
-
-    initializeChatInputEvents() {
-        const attachButton = document.getElementById("attachButton");
-        const fileInput = document.getElementById("fileInput");
-        if (!attachButton || !fileInput) return;
-
-        attachButton.onclick = (e) => {
-            e.preventDefault();
-            fileInput.click();
-        };
-
-        fileInput.onchange = (event) => {
-            this.handleFiles(event.target.files, "chat");
-            fileInput.value = "";
-        };
+        await this.fetchServerDocuments();
+        console.log("✅ Live Repository Upload Pipeline Synchronized.");
     },
 
     initializePortalEvents() {
-        const dropzone = document.getElementById("documentDropzone");
-        const docPortalInput = document.getElementById("docPortalInput");
-        if (!dropzone || !docPortalInput) return;
+        // Fallbacks included to safeguard structural DOM mapping variations
+        const dropzone = document.getElementById("documentDropzone") || document.querySelector(".dropzone");
+        const docPortalInput = document.getElementById("docPortalInput") || document.querySelector("input[type='file']");
+        const browseBtn = document.getElementById("browseBtn") || document.querySelector(".primary-btn, .browse-btn");
 
-        docPortalInput.onchange = (event) => {
-            this.handleFiles(event.target.files, "portal");
-            docPortalInput.value = "";
-        };
+        if (browseBtn && docPortalInput) {
+            browseBtn.addEventListener("click", (e) => {
+                if (e.target !== docPortalInput) {
+                    e.preventDefault();
+                    docPortalInput.click();
+                }
+            });
+        }
+
+        if (docPortalInput) {
+            docPortalInput.addEventListener("change", (event) => {
+                if (event.target.files && event.target.files.length > 0) {
+                    this.uploadFilesToServer(event.target.files);
+                }
+                docPortalInput.value = ""; // Safely reset file pointer to allow re-uploads of the same file name
+            });
+        }
+
+        if (!dropzone) {
+            console.warn("⚠️ [UploadController] Dropzone container not detected in current view context.");
+            return;
+        }
 
         ["dragenter", "dragover"].forEach(eventName => {
             dropzone.addEventListener(eventName, (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                dropzone.style.background = "rgba(5, 150, 105, 0.1)";
+                dropzone.style.background = "rgba(5, 150, 105, 0.15)";
             }, false);
         });
 
@@ -82,126 +66,94 @@ const UploadController = {
         });
 
         dropzone.addEventListener("drop", (e) => {
-            this.handleFiles(e.dataTransfer.files, "portal");
+            if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+                this.uploadFilesToServer(e.dataTransfer.files);
+            }
         }, false);
     },
 
-    handleFiles(files, source) {
+    async fetchServerDocuments() {
+        try {
+            // 🎯 Relative routing used directly to prevent domain/port mismatch glitches
+            const res = await fetch('/api/documents');
+            if (res.ok) {
+                this.indexedDocuments = await res.json();
+                this.renderDocumentTable();
+            } else {
+                console.error("[Repository Sync Error]: Server responded with status", res.status);
+            }
+        } catch (err) {
+            console.error("[Repository Sync Error]", err);
+        }
+    },
+
+    async uploadFilesToServer(files) {
         if (!files || files.length === 0) return;
 
-        Array.from(files).forEach(file => {
+        for (let file of Array.from(files)) {
             const extension = file.name.substring(file.name.lastIndexOf(".")).toLowerCase();
             
             if (!this.supportedFiles.includes(extension)) {
                 this.notifyUser(`⚠️ Extension ${extension} not supported yet.`, "error");
-                return;
+                continue;
             }
 
-            console.log(`[Pipeline] Processing ${file.name} via ${source}`);
-            this.extractTextSelector(file, extension);
-        });
-    },
+            this.notifyUser(`⏳ Processing & Ingesting ${file.name}...`);
 
-    /* ==========================================
-       ROUTING & PARSING STRATEGY SELECTOR
-    ========================================= */
-    extractTextSelector(file, extension) {
-        this.notifyUser(`⏳ Processing ${file.name}...`);
+            const formData = new FormData();
+            formData.append("file", file);
 
-        const reader = new FileReader();
+            try {
+                // 🎯 Relative path update ensures requests route securely over port 8000
+                console.log(`📡 Streaming payload directly to: /api/documents/upload`);
+                const response = await fetch('/api/documents/upload', {
+                    method: "POST",
+                    body: formData
+                });
 
-        // Strategy A: Plain Text & Structures
-        if ([".txt", ".md", ".csv", ".json"].includes(extension)) {
-            reader.onload = (e) => this.saveDocumentRecord(file.name, e.target.result, file.size);
-            reader.readAsText(file);
-        } 
-        // Strategy B: Word Processing Documents (.docx)
-        else if (extension === ".docx") {
-            reader.onload = (e) => {
-                const arrayBuffer = e.target.result;
-                if (!window.mammoth) {
-                    this.notifyUser("❌ Mammoth Word parser library missing.", "error");
-                    return;
+                const responseData = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(responseData.detail || "Server transmission or parsing error.");
                 }
-                window.mammoth.extractRawText({ arrayBuffer: arrayBuffer })
-                    .then((result) => this.saveDocumentRecord(file.name, result.value, file.size))
-                    .catch((err) => this.notifyUser("❌ Word file error.", "error"));
-            };
-            reader.readAsArrayBuffer(file);
-        } 
-        // Strategy C: Portable Document Format (.pdf)
-        else if (extension === ".pdf") {
-            reader.onload = async (e) => {
-                const typedarray = new Uint8Array(e.target.result);
-                if (!window['pdfjs-dist/build/pdf']) {
-                    this.notifyUser("❌ PDF.js parser library missing.", "error");
-                    return;
-                }
-                try {
-                    const pdf = await window['pdfjs-dist/build/pdf'].getDocument(typedarray).promise;
-                    let fullText = "";
-                    for (let i = 1; i <= pdf.numPages; i++) {
-                        const page = await pdf.getPage(i);
-                        const textContent = await page.getTextContent();
-                        const pageText = textContent.items.map(item => item.str).join(" ");
-                        fullText += pageText + "\n";
-                    }
-                    this.saveDocumentRecord(file.name, fullText, file.size);
-                } catch (err) {
-                    this.notifyUser("❌ Error parsing PDF lines.", "error");
-                }
-            };
-            reader.readAsArrayBuffer(file);
-        }
-        // Strategy D: Image Visual Characters (OCR via Tesseract)
-        else if ([".png", ".jpg", ".jpeg"].includes(extension)) {
-            reader.onload = () => {
-                if (!window.Tesseract) {
-                    this.notifyUser("❌ OCR Engine missing.", "error");
-                    return;
-                }
-                window.Tesseract.recognize(file, 'eng')
-                    .then(({ data: { text } }) => this.saveDocumentRecord(file.name, text, file.size))
-                    .catch(() => this.notifyUser("❌ OCR processing failure.", "error"));
-            };
-            reader.readAsDataURL(file);
+
+                this.notifyUser(`✅ ${file.name} saved and indexed successfully!`);
+                await this.fetchServerDocuments(); 
+
+            } catch (error) {
+                console.error("[Upload Pipeline Exception]", error);
+                this.notifyUser(`❌ Upload failed for ${file.name}: ${error.message}`, "error");
+            }
         }
     },
 
-    saveDocumentRecord(fileName, extractedText, rawSize) {
-        if (!extractedText || extractedText.trim() === "") {
-            this.notifyUser(`⚠️ ${fileName} has no readable text.`, "error");
-            return;
-        }
+    async deleteDocumentFromServer(filename) {
+        this.notifyUser(`⏳ Removing document...`);
+        try {
+            // 🎯 URL encode the filename token parameter safely to prevent routing breaking on symbols/spaces
+            const encodedFilename = encodeURIComponent(filename);
+            const response = await fetch(`/api/documents/${encodedFilename}`, {
+                method: "DELETE"
+            });
 
-        const newDoc = {
-            id: "doc_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-            name: fileName,
-            size: (rawSize / 1024).toFixed(2) + " KB",
-            type: fileName.substring(fileName.lastIndexOf(".")).toUpperCase(),
-            status: "Indexed",
-            content: extractedText,
-            timestamp: new Date().toLocaleString()
-        };
-
-        this.indexedDocuments.push(newDoc);
-        localStorage.setItem("studio_indexed_documents", JSON.stringify(this.indexedDocuments));
-        
-        this.notifyUser(`✅ ${fileName} indexed into workspace!`);
-        this.renderDocumentTable();
-        
-        if (window.DashboardController && typeof DashboardController.refresh === "function") {
-            DashboardController.refresh();
+            if (response.ok) {
+                this.notifyUser("🗑️ Document wiped from workspace index.");
+                await this.fetchServerDocuments();
+            } else {
+                const errData = await response.json().catch(() => ({}));
+                throw new Error(errData.detail || "Deletion failed on server side.");
+            }
+        } catch (err) {
+            console.error("[Deletion Pipeline Exception]", err);
+            this.notifyUser(`❌ Deletion process failed: ${err.message}`, "error");
         }
     },
 
     renderDocumentTable() {
-        const tableBody = document.getElementById("documentTableBody");
+        const tableBody = document.getElementById("documentTableBody") || document.querySelector("tbody");
         const countBadge = document.getElementById("indexedCountBadge");
-        const dashboardDocCount = document.getElementById("documentCount");
 
         if (countBadge) countBadge.innerText = `${this.indexedDocuments.length} Files`;
-        if (dashboardDocCount) dashboardDocCount.innerText = this.indexedDocuments.length;
         if (!tableBody) return;
 
         if (this.indexedDocuments.length === 0) {
@@ -214,42 +166,46 @@ const UploadController = {
             return;
         }
 
-        tableBody.innerHTML = this.indexedDocuments.map(doc => `
-            <tr style="border-bottom: 1px solid #2e2e2e;">
-                <td style="padding: 12px; font-weight: 500;">${doc.name}</td>
-                <td style="padding: 12px; color: #a3a3a3;">${doc.size}</td>
-                <td style="padding: 12px;"><span style="background: #2e2e2e; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">${doc.type}</span></td>
-                <td style="padding: 12px; color: #059669;">✨ ${doc.status}</td>
-                <td style="padding: 12px; text-align: right;">
-                    <button class="primary-btn" style="background: #dc2626; width: auto; padding: 4px 10px; font-size: 0.8rem;" 
-                            onclick="UploadController.deleteDocument('${doc.id}')">Delete</button>
-                </td>
-            </tr>
-        `).join("");
+        tableBody.innerHTML = this.indexedDocuments.map(doc => {
+            const displayName = doc.name || doc.filename || "Unnamed Document";
+            const displaySize = doc.size || "Unknown Size";
+            const displayType = doc.type || "Document";
+
+            // Prevent injection issues by string escaping values dynamically before rendering
+            const escapedName = this.escapeHTML(displayName);
+            const escapedSize = this.escapeHTML(displaySize);
+            const escapedType = this.escapeHTML(displayType);
+
+            return `
+                <tr style="border-bottom: 1px solid #2e2e2e;">
+                    <td style="padding: 12px; font-weight: 500;">${escapedName}</td>
+                    <td style="padding: 12px; color: #a3a3a3;">${escapedSize}</td>
+                    <td style="padding: 12px;"><span style="background: #2e2e2e; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">${escapedType}</span></td>
+                    <td style="padding: 12px; color: #059669;">✨ Ready</td>
+                    <td style="padding: 12px; text-align: right;">
+                        <button class="primary-btn" style="background: #dc2626; width: auto; padding: 4px 10px; font-size: 0.8rem;" 
+                                onclick="UploadController.deleteDocumentFromServer('${escapedName.replace(/'/g, "\\'")}')">Delete</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
     },
 
-    deleteDocument(id) {
-        this.indexedDocuments = this.indexedDocuments.filter(doc => doc.id !== id);
-        localStorage.setItem("studio_indexed_documents", JSON.stringify(this.indexedDocuments));
-        this.renderDocumentTable();
-        
-        if (window.DashboardController && typeof DashboardController.refresh === "function") {
-            DashboardController.refresh();
-        }
-        this.notifyUser("🗑️ Document removed from index repository.");
+    escapeHTML(str) {
+        if (typeof str !== 'string') return String(str);
+        return str.replace(/[&<>'"]/g, 
+            tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+        );
     },
 
     notifyUser(msg, type = "info") {
-        if (window.UI && typeof UI.notify === "function") {
-            UI.notify(msg);
+        if (window.UI && typeof window.UI.notify === "function") {
+            window.UI.notify(msg, type);
         } else {
-            console.log(`[Notification] ${msg}`);
+            console.log(`[Notification - ${type}] ${msg}`);
         }
     }
 };
 
-if (typeof window !== 'undefined') {
-    window.UploadController = UploadController;
-}
-
+window.UploadController = UploadController;
 console.log("Upload Controller Ready");

@@ -6,39 +6,63 @@
     <meta name="description" content="Professional Offline AI Workspace powered by Local Large Language Models">
     <meta name="keywords" content="AI, Offline AI, TinyLlama, Local LLM, Africa, Machine Learning">
     <meta name="author" content="Habib Aliyu Yunus">
-    <title>Local LLM Studio</title>
-    
+    <title>Africa Offline LLM Studio</title>
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
 </head>
 <body>
 
 <div class="app-container">
 
+    <!-- SIDEBAR NAVIGATION -->
     <aside class="sidebar">
-        <div class="logo">
-            <h2>🤖 Local LLM Studio</h2>
-            <p>Offline AI Workspace</p>
-        </div>
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-badge">AFRICA DEEP TECH</div>
+                <h2>Africa Offline LLM Studio</h2>
+                <p>Offline AI Workspace</p>
+            </div>
 
-        <button id="newChat" class="primary-btn">＋ New Chat</button>
+            <button id="newChat" class="primary-btn new-chat-btn">
+                <span class="btn-icon">＋</span>
+                <span class="btn-text">New Chat</span>
+            </button>
 
-        <div class="search-box">
-            <input type="text" id="searchConversation" placeholder="Search conversations...">
+            <div class="search-box">
+                <input type="text" id="searchConversation" placeholder="Search conversations...">
+            </div>
         </div>
 
         <nav class="sidebar-nav">
             <ul>
-                <li id="navDashboard" class="active">🏠 Dashboard</li>
-                <li id="navChat">💬 Chat</li>
-                <li id="navDocuments">📄 Documents</li>
-                <li id="navModels">🧠 AI Models</li>
-                <li id="navLearning">🎓 Learning</li>
-                <li id="navSettings">⚙ Settings</li>
+                <li id="navDashboard" class="nav-item active">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard</span>
+                </li>
+                <li id="navChat" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-label">Chat</span>
+                </li>
+                <li id="navDocuments" class="nav-item">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-label">Documents</span>
+                </li>
+                <li id="navModels" class="nav-item">
+                    <span class="nav-icon">🧠</span>
+                    <span class="nav-label">AI Models</span>
+                </li>
+                <li id="navLearning" class="nav-item">
+                    <span class="nav-icon">🎓</span>
+                    <span class="nav-label">Learning</span>
+                </li>
+                <li id="navSettings" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span class="nav-label">Settings</span>
+                </li>
             </ul>
         </nav>
 
@@ -50,7 +74,7 @@
         <div class="sidebar-footer">
             <div class="profile">
                 <div class="avatar">H</div>
-                <div>
+                <div class="profile-info">
                     <strong>Habib Aliyu Yunus</strong>
                     <p>Software Engineer</p>
                 </div>
@@ -58,10 +82,11 @@
         </div>
     </aside>
 
+    <!-- MAIN CONTENT CONTAINER -->
     <main class="main-content">
         <header class="top-bar">
             <div>
-                <h1>Local LLM Studio</h1>
+                <h1>Africa Offline LLM Studio</h1>
                 <p>Offline AI Workspace for Africa</p>
             </div>
             <div class="status-area">
@@ -69,14 +94,15 @@
                     <span id="backendIndicator">🟢</span>
                     <span id="backendText">Checking Backend...</span>
                 </div>
-                <button id="themeButton">🌙</button>
+                <button id="themeButton" class="theme-toggle" aria-label="Toggle Theme">🌙</button>
             </div>
         </header>
 
+        <!-- 1. DASHBOARD PANEL -->
         <section id="dashboard" class="dashboard">
             <div class="dashboard-header">
                 <h2>Welcome Back, Habib 👋</h2>
-                <p>Your Offline AI Workspace is ready.</p>
+                <p>Your Offline AI Workspace is fully operational.</p>
             </div>
             
             <div class="dashboard-grid">
@@ -111,18 +137,19 @@
             </div>
         </section>
 
+        <!-- 2. DOCUMENTS / RAG PORTAL -->
         <section id="documents" class="dashboard" style="display:none;">
             <div class="dashboard-header">
                 <h2>📄 Offline Knowledge Documents</h2>
                 <p>Upload and index study guides, exam syllabi, or handbooks to enhance your local AI's answers.</p>
             </div>
 
-            <div class="dashboard-grid" style="grid-template-columns: 1fr; margin-bottom: 20px;">
-                <div class="dashboard-card" id="documentDropzone" style="border: 2px dashed var(--primary-color, #059669); text-align: center; padding: 40px; cursor: pointer; border-radius: 8px;">
-                    <div style="font-size: 3rem; margin-bottom: 10px;">📥</div>
+            <div class="dropzone-wrapper">
+                <div class="dashboard-card dropzone-card" id="documentDropzone">
+                    <div class="dropzone-icon">📥</div>
                     <h3>Drag & Drop Files Here</h3>
-                    <p style="color: #a3a3a3; font-size: 0.9rem; margin: 8px 0;">Supports .txt, .md, .csv, .json, .pdf, .docx, and Images (.png, .jpg)</p>
-                    <button type="button" class="primary-btn" style="display: inline-block; width: auto; padding: 8px 20px; margin-top: 10px;" onclick="document.getElementById('docPortalInput').click()">Browse Files</button>
+                    <p class="dropzone-subtitle">Supports .txt, .md, .csv, .json, .pdf, .docx, and Images (.png, .jpg)</p>
+                    <button type="button" class="primary-btn fit-btn" onclick="document.getElementById('docPortalInput').click()">Browse Files</button>
                     <input type="file" id="docPortalInput" hidden multiple accept=".txt,.md,.csv,.json,.pdf,.docx,.png,.jpg,.jpeg">
                 </div>
             </div>
@@ -146,7 +173,7 @@
                         </thead>
                         <tbody id="documentTableBody">
                             <tr>
-                                <td colspan="5" style="padding: 30px; text-align: center; color: #a3a3a3;">
+                                <td colspan="5" class="empty-table-cell">
                                     No reference documents loaded yet. Use the zone above to index files offline.
                                 </td>
                             </tr>
@@ -156,10 +183,43 @@
             </div>
         </section>
 
+        <!-- 3. CHAT WORKSPACE -->
         <section id="chatArea" style="display:none;">
+            <div class="chat-toolbar">
+                <div class="toolbar-group">
+                    <label for="modelSelect">Injin AI / Engine:</label>
+                    <select id="modelSelect" class="toolbar-select">
+                        <option value="qwen2-math:1.5b">Qwen2-Math (STEM & Calculations)</option>
+                        <option value="llama3">Llama 3 (General Reasoning)</option>
+                        <option value="mistral">Mistral (Coding & Logic)</option>
+                    </select>
+                </div>
+
+                <div class="toolbar-group">
+                    <label for="languageSelect">Language / Harshe:</label>
+                    <select id="languageSelect" class="toolbar-select">
+                        <option value="English" selected>Standard English</option>
+                        <option value="Pidgin">Nigerian Pidgin</option>
+                        <option value="Hausa">Hausa</option>
+                        <option value="Yoruba">Yoruba</option>
+                        <option value="Igbo">Igbo</option>
+                        <option value="Swahili">Swahili</option>
+                    </select>
+                </div>
+
+                <div class="toolbar-group">
+                    <label for="modeSelect">Mode / Yanayi:</label>
+                    <select id="modeSelect" class="toolbar-select">
+                        <option value="general" selected>💬 General Chat</option>
+                        <option value="code_breakdown">🔍 Deep Code Breakdown</option>
+                        <option value="math">🧮 Symbolic Math & Reasoning</option>
+                    </select>
+                </div>
+            </div>
+
             <div id="chatBox">
                 <div class="welcome">
-                    <h1>Local LLM Studio <br> By Habib A Yunus</h1>
+                    <h1>Africa Offline LLM Studio <br> <span class="author-sub">By Habib A Yunus</span></h1>
                     <p>Ask anything about programming, mathematics, science, engineering, or education. Your AI runs completely offline.</p>
                 </div>
             </div>
@@ -173,9 +233,10 @@
             </div>
         </section>
 
+        <!-- 4. MODELS MANAGEMENT PANEL -->
         <section id="models" class="dashboard-section" style="display:none;">
             <div class="section-header">
-                <h2>🧠 Local AI Models Workspace</h2>
+                <h2>🧠 Local AI Engine Registry</h2>
                 <p>Manage, switch, and download Large Language Models to run completely offline on your hardware.</p>
             </div>
 
@@ -257,20 +318,21 @@
             </div>
         </section>
 
+        <!-- 5. LEARNING CENTER PANEL -->
         <section id="learning" class="dashboard-section" style="display:none;">
             <div class="section-header">
                 <h2>🎓 Offline AI Learning Center</h2>
                 <p>Generate customizable practice evaluations and code assessments dynamically powered by your local engine models.</p>
             </div>
 
-            <div class="models-grid">
-                <div class="dashboard-card pull-model-card" style="height: fit-content;">
+            <div class="learning-grid">
+                <div class="dashboard-card form-card">
                     <h3>⚙️ Assessment Parameters</h3>
                     <p class="card-subtitle">Set up your testing material criteria below to let the local AI assemble custom questions.</p>
                     
-                    <div style="margin-bottom: 14px;">
-                        <label style="display:block; font-size:0.85rem; color:#a3a3a3; margin-bottom:6px;">Target Academic Stream</label>
-                        <select id="academic-stream-select" style="width:100%; padding:10px; background:#1e1e1e; border:1px solid #3a3a3a; color:white; border-radius:6px; font-family:inherit;">
+                    <div class="form-group">
+                        <label for="academic-stream-select">Target Academic Stream</label>
+                        <select id="academic-stream-select" class="form-control">
                             <option value="Nursery">Nursery Education</option>
                             <option value="Primary">Primary Classes</option>
                             <option value="Junior Secondary">Junior Secondary School (JSS)</option>
@@ -279,43 +341,34 @@
                         </select>
                     </div>
 
-                    <div style="margin-bottom: 14px;">
-                        <label style="display:block; font-size:0.85rem; color:#a3a3a3; margin-bottom:6px;">Topic / Subject Context</label>
-                        <input type="text" id="assessment-topic-input" placeholder="e.g., Chemistry, Linear Algebra, Fractions" style="width:100%; padding:10px; background:#1e1e1e; border:1px solid #3a3a3a; color:white; border-radius:6px; box-sizing:border-box;">
+                    <div class="form-group">
+                        <label for="assessment-topic-input">Topic / Subject Context</label>
+                        <input type="text" id="assessment-topic-input" class="form-control" placeholder="e.g., Chemistry, Linear Algebra, Fractions">
                     </div>
 
-                    <div style="margin-bottom: 14px;">
-                        <label for="assessment-count-input" style="display:block; font-size:0.85rem; color:#a3a3a3; margin-bottom:6px;">
-                            Number of Questions to Generate
-                        </label>
-                        <input 
-                            type="number" 
-                            id="assessment-count-input" 
-                            min="1" 
-                            max="15" 
-                            value="4" 
-                            style="width: 100%; padding: 10px; background:#1e1e1e; border:1px solid #3a3a3a; border-radius:6px; color:#fff; font-family:inherit; box-sizing:border-box;"
-                        />
+                    <div class="form-group">
+                        <label for="assessment-count-input">Number of Questions to Generate</label>
+                        <input type="number" id="assessment-count-input" class="form-control" min="1" max="15" value="4">
                     </div>
 
-                    <div style="margin-bottom: 20px;">
-                        <label style="display:block; font-size:0.85rem; color:#a3a3a3; margin-bottom:6px;">Question Strategy Matrix</label>
-                        <select id="assessment-strategy-select" style="width:100%; padding:10px; background:#1e1e1e; border:1px solid #3a3a3a; color:white; border-radius:6px; font-family:inherit;">
+                    <div class="form-group">
+                        <label for="assessment-strategy-select">Question Strategy Matrix</label>
+                        <select id="assessment-strategy-select" class="form-control">
                             <option value="Standard Evaluation">Standard Multiple Choice (MCQ)</option>
                             <option value="Theoretical Challenge">Theoretical / Math & Code Challenges</option>
                         </select>
                     </div>
 
-                    <button id="generate-exam-btn" class="primary-btn" style="width: 100%;">⚡ Generate Practice Exam</button>
+                    <button id="generate-exam-btn" class="primary-btn full-width-btn">⚡ Generate Practice Exam</button>
                 </div>
 
-                <div class="dashboard-card hardware-card" style="height: calc(100vh - 210px); display: flex; flex-direction: column; padding: 0; overflow: hidden;">
-                    <div class="quiz-scrollable-container" style="flex: 1; overflow-y: auto; padding: 24px;">
-                        <div id="quiz-generation-output" style="width: 100%;">
-                            <div id="quizWorkspaceEmptyState" style="text-align: center; color: #a3a3a3; margin-top: 60px;">
-                                <div style="font-size: 3.5rem; margin-bottom: 14px;">📝</div>
+                <div class="dashboard-card workspace-card">
+                    <div class="quiz-scrollable-container">
+                        <div id="quiz-generation-output">
+                            <div id="quizWorkspaceEmptyState" class="empty-state">
+                                <div class="empty-icon">📝</div>
                                 <h3>No Practice Session Active</h3>
-                                <p style="font-size:0.9rem; max-width:400px; margin:6px auto 0 auto;">Configure parameters on the left pane and hit generate. Your local model will formulate comprehensive question structures containing detailed equations.</p>
+                                <p>Configure parameters on the left pane and hit generate. Your local model will formulate comprehensive question structures containing detailed equations.</p>
                             </div>
                         </div>
                     </div>
@@ -323,21 +376,26 @@
             </div>
         </section>
 
+        <!-- 6. SETTINGS PANEL -->
         <section id="settings" style="display:none;">
-            <h2>⚙ Settings</h2>
-            <p>Application Settings.</p>
+            <div class="section-header">
+                <h2>⚙ Settings</h2>
+                <p>System configuration & local workspace settings.</p>
+            </div>
         </section>
 
         <footer class="app-footer"></footer>
     </main>
 </div>
 
+<!-- EXTERNAL LIBRARIES -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
 
+<!-- APPLICATION SCRIPTS (EXACT LOAD ORDER PRESERVED) -->
 <script src="js/config.js"></script>
 <script src="js/utils/storage.js"></script>
 <script src="js/utils/history.js"></script>

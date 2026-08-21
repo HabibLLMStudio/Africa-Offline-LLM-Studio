@@ -1,8 +1,7 @@
 /**
  * Local LLM Studio - Core UI Rendering Interface
  * Africa Deep Tech Laptop LLM Challenge 2026
- * * Clean production build handling global rendering modules.
- * Assessment generation is completely offloaded to the dedicated LearningController.
+ * Clean production build handling global rendering modules.
  =====================================================================================
  */
 
@@ -33,7 +32,6 @@ window.AppRenderer = {
 
         questionsArray.forEach((quiz, index) => {
             const cardElement = document.createElement("div");
-            // Match the slate background design language of your dashboard cards
             cardElement.className = "mb-6 p-5 rounded-lg border border-slate-800 bg-slate-900/40 text-left transition hover:border-slate-700";
 
             // Format question statement safely
@@ -77,12 +75,47 @@ window.AppRenderer = {
     }
 };
 
-// Orchestrate global layout behaviors
-document.addEventListener("DOMContentLoaded", () => {
+// 🚀 Orchestrate global layout behaviors and lifecycle initializations
+document.addEventListener("DOMContentLoaded", async () => {
     console.log("⚙️ Core UI Renderer Module Loaded.");
+    console.log("🚀 Starting System Controller Bootstrap Sequence...");
     
-    // Explicit initialization flow to prevent loader conflicts
+    // 1. Boot up the Storage and UI Core engines if they exist
+    if (window.StorageManager && typeof window.StorageManager.init === "function") {
+        window.StorageManager.init();
+    }
+    if (window.UI && typeof window.UI.init === "function") {
+        window.UI.init();
+    }
+
+    // 2. 📥 CRITICAL FIX: Explicitly bind the Document Upload Drag & Drop Engine
+    if (window.UploadController && typeof window.UploadController.init === "function") {
+        try {
+            await window.UploadController.init();
+            console.log("✅ UploadController initialized and event bindings active.");
+        } catch (err) {
+            console.error("❌ Failed to mount UploadController listeners:", err);
+        }
+    } else {
+        console.warn("⚠️ UploadController object missing or missing an init function.");
+    }
+
+    // 3. Bind runtime workspace interface dependencies
+    if (window.BackendController && typeof window.BackendController.init === "function") {
+        window.BackendController.init();
+    }
+    if (window.ChatController && typeof window.ChatController.init === "function") {
+        window.ChatController.init();
+    }
+    if (window.VoiceController && typeof window.VoiceController.init === "function") {
+        window.VoiceController.init();
+    }
+    
+    // 4. Fire Assessment Generation Engine
     if (window.LearningController && typeof window.LearningController.init === "function") {
         window.LearningController.init();
+        console.log("🎯 LearningController event listener bound successfully.");
     }
+    
+    console.log("🏁 Core Initialization Sequence Complete.");
 });
