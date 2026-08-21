@@ -11,22 +11,17 @@ __pycache__/
 
 # Virtual Environment
 venv/
-.env/
 .venv/
 
 # Environment Variables
 .env
 
-# VS Code
+# IDE
 .vscode/
-
-# PyCharm
 .idea/
 
-# macOS
+# Operating System
 .DS_Store
-
-# Windows
 Thumbs.db
 desktop.ini
 
@@ -37,17 +32,24 @@ desktop.ini
 *.tmp
 *.bak
 
-# Python Build
+# Build
 build/
 dist/
 *.egg-info/
 
-# Node (Future)
+# Node
 node_modules/
 
-# Uploaded Models
+# AI Models
 llm_models/*.gguf
 llm_models/*.bin
+
+# Uploads
+uploads/
+
+# Vector Database
+vector_store/
+faiss_index/
 
 # Cache
 .cache/

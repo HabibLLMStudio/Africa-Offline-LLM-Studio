@@ -3,3 +3,14 @@ uvicorn
 python-dotenv
 pydantic
 requests
+httpx
+python-multipart
+sentence-transformers
+faiss-cpu
+numpy
+torch
+transformers
+tqdm
+pymupdf
+python-docx
+pandas  
